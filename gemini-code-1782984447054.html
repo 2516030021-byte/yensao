@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yến Sào Angry Bird - Khỏe Bùng Nổ!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat để tạo cảm giác mạnh mẽ, năng động -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .bomb-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .bomb-glow:hover {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-[#121212] text-white overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 bg-[#1a1a1a]/90 backdrop-blur-md z-50 border-b border-orange-500/20">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2 text-xl md:text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400">
+                <i class="fa-solid fa-bomb text-orange-500 text-2xl animate-bounce"></i>
+                <span>YẾN SÀO ANGRY BIRD</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 font-bold text-sm tracking-wide">
+                <a href="#hero" class="hover:text-orange-500 transition">TRANG CHỦ</a>
+                <a href="#products" class="hover:text-orange-500 transition">SẢN PHẨM</a>
+                <a href="#order" class="hover:text-orange-500 transition">ĐẶT HÀNG</a>
+            </nav>
+
+            <!-- Giỏ hàng nhanh -->
+            <div class="relative cursor-pointer group py-2" onclick="scrollToSection('order')">
+                <i class="fa-solid fa-basket-shopping text-2xl text-yellow-400 group-hover:text-orange-500 transition"></i>
+                <span id="cart-count" class="absolute -top-1 -right-2 bg-orange-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-32 pb-20 md:py-40 bg-gradient-to-b from-[#1a1a1a] via-[#121212] to-[#121212] relative overflow-hidden">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="text-center md:text-left space-y-6">
+                <span class="bg-orange-600 text-black font-black text-xs px-4 py-1.5 rounded-full tracking-widest uppercase">
+                    Năng Lượng Đột Phá
+                </span>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight">
+                    Yến Sào Angry Bird <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Khỏe Bùng Nổ, Đập Tan Mệt Mỏi!</span>
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg max-w-md mx-auto md:mx-0">
+                    Dòng yến sào thượng hạng lấy cảm hứng từ sức mạnh của chú chim Đen (Bomb). Tỉnh táo tức thì, hồi phục thể lực, tràn đầy năng lượng bứt phá ngày dài!
+                </p>
+                <div class="pt-4">
+                    <a href="#order" class="inline-block bg-gradient-to-r from-orange-600 to-yellow-500 text-black font-black text-lg px-8 py-4 rounded-xl shadow-lg hover:scale-105 transition transform bomb-glow uppercase tracking-wider">
+                        <i class="fa-solid fa-fire-burner mr-2"></i> Đặt Mua Ngay
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex justify-center relative">
+                <div class="w-72 h-72 md:w-96 md:h-96 bg-[#222] rounded-full border-4 border-orange-500/30 flex items-center justify-center relative overflow-hidden bomb-glow transition duration-500">
+                    <svg viewBox="0 0 200 200" class="w-4/5 h-4/5">
+                        <circle cx="100" cy="110" r="70" fill="#1e1e1e" stroke="#333" stroke-width="4"/>
+                        <path d="M100,40 Q110,10 100,0 Q90,10 100,40" fill="#dc2626"/>
+                        <circle cx="100" cy="15" r="6" fill="#f59e0b"/>
+                        <path d="M55,75 L95,85 M145,75 L105,85" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+                        <circle cx="75" cy="100" r="14" fill="#fff"/>
+                        <circle cx="75" cy="100" r="6" fill="#000"/>
+                        <circle cx="125" cy="100" r="14" fill="#fff"/>
+                        <circle cx="125" cy="100" r="6" fill="#000"/>
+                        <path d="M85,115 Q100,105 115,115 Q100,140 85,115" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+                        <circle cx="100" cy="165" r="25" fill="#4b5563"/>
+                    </svg>
+                    <span class="absolute top-6 right-6 bg-yellow-400 text-black font-black text-xs px-3 py-1 rounded-bl-lg rounded-tr-lg rotate-12 uppercase">100% Nguyên Chất</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHỐI SẢN PHẨM -->
+    <section id="products" class="py-20 bg-[#161616] border-t border-b border-zinc-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400 uppercase">
+                    Menu Năng Lượng Bomb
+                </h2>
+                <div class="w-24 h-1 bg-orange-600 mx-auto mt-4 rounded"></div>
+                <p class="text-gray-400 mt-4">Chọn ngay vũ khí đập tan mệt mỏi của riêng bạn. Mỗi hũ yến là một nguồn năng lượng bùng nổ!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sản phẩm 1 -->
+                <div class="bg-[#1e1e1e] rounded-2xl overflow-hidden border border-zinc-800 hover:border-orange-500/40 transition group flex flex-col justify-between">
+                    <div class="relative bg-zinc-900 p-8 flex justify-center items-center h-56">
+                        <i class="fa-solid fa-wine-glass-drop text-7xl text-orange-500 group-hover:scale-110 transition duration-300"></i>
+                        <span class="absolute top-4 left-4 bg-orange-600 text-black text-xs font-black px-3 py-1 rounded">BÁN CHẠY</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-black tracking-wide text-white group-hover:text-yellow-400 transition">Yến Chưng Sẵn Angry Bomb</h3>
+                            <p class="text-sm text-gray-400 mt-2 line-clamp-2">Hàm lượng yến cao 30%, kết hợp đường phèn và táo đỏ, bổ sung năng lượng tức thì.</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <span class="text-xl font-black text-orange-500">450.000đ <span class="text-xs text-gray-500 font-normal">/ Hộp 6 hũ</span></span>
+                            <button onclick="addToCart('Yến Chưng Sẵn Angry Bomb')" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black text-xs px-4 py-2.5 rounded-lg transition uppercase tracking-wider">
+                                Chọn Mua
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 2 -->
+                <div class="bg-[#1e1e1e] rounded-2xl overflow-hidden border border-zinc-800 hover:border-yellow-500/40 transition group flex flex-col justify-between">
+                    <div class="relative bg-zinc-900 p-8 flex justify-center items-center h-56">
+                        <i class="fa-solid fa-cubes text-7xl text-yellow-400 group-hover:scale-110 transition duration-300"></i>
+                        <span class="absolute top-4 left-4 bg-yellow-400 text-black text-xs font-black px-3 py-1 rounded">CAO CẤP</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-black tracking-wide text-white group-hover:text-yellow-400 transition">Tổ Yến Thô Đen Thượng Hạng</h3>
+                            <p class="text-sm text-gray-400 mt-2 line-clamp-2">Tổ yến già nguyên tổ, thu hoạch từ vách đá tự nhiên. Giữ trọn vẹn 100% vi chất dinh dưỡng.</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <span class="text-xl font-black text-orange-500">3.800.000đ <span class="text-xs text-gray-500 font-normal">/ 100g</span></span>
+                            <button onclick="addToCart('Tổ Yến Thô Đen Thượng Hạng')" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black text-xs px-4 py-2.5 rounded-lg transition uppercase tracking-wider">
+                                Chọn Mua
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 3 -->
+                <div class="bg-[#1e1e1e] rounded-2xl overflow-hidden border border-zinc-800 hover:border-orange-500/40 transition group flex flex-col justify-between">
+                    <div class="relative bg-zinc-900 p-8 flex justify-center items-center h-56">
+                        <i class="fa-solid fa-bolt text-7xl text-orange-600 group-hover:scale-110 transition duration-300"></i>
+                        <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-black px-3 py-1 rounded">ĐỘC QUYỀN</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-black tracking-wide text-white group-hover:text-yellow-400 transition">Yến Sâm Đông Trùng Đập Tan Mệt Mỏi</h3>
+                            <p class="text-sm text-gray-400 mt-2 line-clamp-2">Công thức đột phá kết hợp Yến sào, Nhân sâm hảo hạng và Đông trùng hạ thảo tăng đề kháng tối đa.</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <span class="text-xl font-black text-orange-500">650.000đ <span class="text-xs text-gray-500 font-normal">/ Hộp 6 hũ</span></span>
+                            <button onclick="addToCart('Yến Sâm Đông Trùng')" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black text-xs px-4 py-2.5 rounded-lg transition uppercase tracking-wider">
+                                Chọn Mua
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHỐI ĐẶT HÀNG & THANH TOÁN (QUAN TRỌNG) -->
+    <section id="order" class="py-20 bg-[#121212]">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400 uppercase">
+                    Chốt Đơn Bùng Nổ - Nhận Quà Khủng
+                </h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mt-4 rounded"></div>
+                <p class="text-gray-400 mt-4">Điền thông tin và tiến hành quét mã thanh toán để đơn hàng được kích hoạt ngay lập tức!</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+                
+                <!-- BÊN TRÁI: NHÚNG GOOGLE FORM -->
+                <div class="bg-[#1a1a1a] p-6 rounded-2xl border border-zinc-800 shadow-xl">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center text-black font-black">1</div>
+                        <h3 class="text-xl font-bold tracking-wide">THÔNG TIN ĐẶT HÀNG</h3>
+                    </div>
+                    
+                    <div id="selected-notice" class="mb-4 p-3 bg-zinc-900 border border-yellow-400/30 rounded-xl text-sm text-yellow-400 hidden">
+                        <i class="fa-solid fa-circle-check mr-2"></i> Bạn đã chọn: <span id="notice-product-name" class="font-bold"></span>. Vui lòng ghi rõ tên sản phẩm này vào form bên dưới!
+                    </div>
+
+                    <div class="w-full bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800" style="height: 600px;">
+                        <!-- Đã cập nhật đúng link Google Form của bạn ở dạng nhúng nhẵn (embedded=true) -->
+                        <iframe 
+                            src="https://docs.google.com/forms/d/e/1FAIpQLSfSDdeNui_fx2kuv-X7Jk1WgWRPxAuUxt0aurPLuTo95SD5WQ/viewform?embedded=true" 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            marginheight="0" 
+                            marginwidth="0"
+                            class="w-full h-full">
+                            Đang tải biểu mẫu...
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- BÊN PHẢI: KHU VỰC THÀNH TOÁN QR -->
+                <div class="bg-[#1a1a1a] p-6 rounded-2xl border border-orange-500/30 shadow-xl sticky top-24">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-yellow-400 flex items-center justify-center text-black font-black">2</div>
+                        <h3 class="text-xl font-bold tracking-wide">QUÉT MÃ THANH TOÁN QUYẾT TỐC</h3>
+                    </div>
+
+                    <div class="bg-zinc-900 p-6 rounded-xl border border-zinc-800 text-center space-y-6">
+                        <!-- VietQR API động cho MB Bank -->
+                        <div class="bg-white p-4 rounded-xl inline-block shadow-lg mx-auto transform hover:scale-105 transition duration-300">
+                            <img src="https://img.vietqr.io/image/MB-0989962850-compact.png?addInfo=YENSAO%20[SĐT_CỦA_BẠN]" 
+                                 alt="Mã QR Thanh Toán MB Bank Yến Sào Angry Bird" 
+                                 class="w-48 h-48 md:w-56 md:h-56 object-contain">
+                        </div>
+
+                        <!-- Thông tin chi tiết hiển thị trực quan -->
+                        <div class="text-left space-y-3 pt-2 text-sm md:text-base">
+                            <div class="flex justify-between border-b border-zinc-800 pb-2">
+                                <span class="text-gray-400">Ngân hàng:</span>
+                                <span class="font-bold text-white uppercase">MB BANK (Ngân hàng Quân Đội)</span>
+                            </div>
+                            <div class="flex justify-between border-b border-zinc-800 pb-2">
+                                <span class="text-gray-400">Số tài khoản:</span>
+                                <span class="font-bold text-yellow-400 tracking-wider text-lg">0989962850</span>
+                            </div>
+                            <div class="flex justify-between border-b border-zinc-800 pb-2">
+                                <span class="text-gray-400">Chủ tài khoản:</span>
+                                <span class="font-bold text-white uppercase">HOANG VIET DUNG</span>
+                            </div>
+                            <div class="bg-orange-600/20 border border-orange-500/40 p-3 rounded-lg mt-4">
+                                <span class="block text-xs text-orange-400 font-bold uppercase mb-1"><i class="fa-solid fa-triangle-exclamation"></i> Cú pháp chuyển khoản bắt buộc:</span>
+                                <span class="font-mono text-base md:text-lg text-orange-500 font-black tracking-widest block text-center bg-black/50 py-1.5 rounded">
+                                    YENSAO [Số_Điện_Thoại_Của_Bạn]
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-500 text-center italic">
+                            *Hệ thống tự động duyệt đơn ngay sau khi nhận được đúng cú pháp chuyển khoản.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0f0f0f] text-gray-400 py-12 border-t border-zinc-900">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div class="space-y-4">
+                <h4 class="text-white font-black text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400">
+                    YẾN SÀO ANGRY BIRD
+                </h4>
+                <p class="text-sm">Thương hiệu quà tặng sức khỏe bùng nổ hàng đầu Việt Nam. Chất lượng thượng hạng, uy tín tuyệt đối.</p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-base tracking-wide">LIÊN HỆ ĐƯỜNG DÂY NÓNG</h4>
+                <p class="text-sm"><i class="fa-solid fa-phone text-orange-500 mr-2"></i> Hotline: 1900 BOMB YEN (1900 9999)</p>
+                <p class="text-sm"><i class="fa-solid fa-envelope text-orange-500 mr-2"></i> Email: bomb@yensaoangrybird.com</p>
+                <p class="text-sm"><i class="fa-solid fa-location-dot text-orange-500 mr-2"></i> Trụ sở: Đảo Chim Đen, TP. Hà Nội</p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-base tracking-wide">KẾT NỐI VỚI BOMB</h4>
+                <div class="flex space-x-4 text-xl">
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-orange-600 hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-orange-600 hover:text-black transition"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-orange-600 hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-zinc-600 mt-12 pt-6 border-t border-zinc-900">
+            &copy; 2026 Yến Sào Angry Bird. All rights reserved. Slogan: Khỏe bùng nổ, Đập tan mệt mỏi!
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ SỰ KIỆN TƯƠNG TÁC -->
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            
+            const noticeBox = document.getElementById('selected-notice');
+            const noticeName = document.getElementById('notice-product-name');
+            noticeName.innerText = productName;
+            noticeBox.classList.remove('hidden');
+
+            scrollToSection('order');
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if(element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
